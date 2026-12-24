@@ -1,166 +1,36 @@
-# 🏦 Loan Prediction ML Model
+# Loan status • How much does one field matter?
 
-A Machine Learning–based application that predicts whether a loan applicant is **eligible for loan approval** based on demographic, financial, and credit-related attributes.
-This project demonstrates an end-to-end ML pipeline including data preprocessing, model training, evaluation, and prediction.
+The data record historical Y/N labels. A model with four numeric inputs barely distinguishes them. Adding `Credit_History` and its missing-value indicator reduces held-out Brier error from **0.2177 to 0.1537**. Almost all of that improvement occurs where the field is populated.
 
----
+![Brier errors across all records and the recorded and missing history groups](reports/study.png)
 
-## 📌 Project Overview
+| Five-fold comparison | Brier ↓ | ROC AUC ↑ | Balanced accuracy ↑ |
+|---|---:|---:|---:|
+| Training prevalence | 0.2149 | 0.4955 | 0.5000 |
+| Four fields | 0.2177 | 0.4701 | 0.4983 |
+| With history | 0.1537 | 0.7023 | 0.7029 |
 
-Financial institutions receive thousands of loan applications daily. Manual evaluation is time-consuming and error-prone.
-This project automates the **loan approval decision process** using supervised machine learning algorithms.
+**Why the average can mislead**
 
-The model predicts loan approval status (`Approved / Not Approved`) based on historical applicant data.
+On 564 rows with a recorded history flag, Brier error falls by 0.0696. On the 50 rows missing it, the drop is just 0.0015. The smaller group offers limited evidence. This study cannot establish repayment risk, eligibility, fairness or the cause of a decision.
 
----
+[Method and assumptions](docs/METHOD.md) · [Summary](reports/summary.csv) · [Missingness analysis](reports/slices.csv) · [Input quality](reports/quality.csv) · [Checks](.github/workflows/verify.yml)
 
-## 🎯 Objectives
+## Run locally
 
-* Automate loan eligibility prediction
-* Reduce human bias and processing time
-* Improve decision accuracy using ML models
-* Demonstrate real-world application of classification algorithms
-
----
-
-## 🧠 Machine Learning Approach
-
-* **Problem Type:** Binary Classification
-* **Target Variable:** Loan_Status
-* **Algorithms Used:**
-
-  * Logistic Regression
-  * Decision Tree
-  * Random Forest
-  * Support Vector Machine (optional)
-
----
-
-## 📂 Dataset Information
-
-The dataset includes the following features:
-
-| Feature           | Description               |
-| ----------------- | ------------------------- |
-| Gender            | Applicant gender          |
-| Married           | Marital status            |
-| Dependents        | Number of dependents      |
-| Education         | Graduate / Not Graduate   |
-| Self_Employed     | Employment status         |
-| ApplicantIncome   | Applicant income          |
-| CoapplicantIncome | Co-applicant income       |
-| LoanAmount        | Loan amount requested     |
-| Loan_Amount_Term  | Loan repayment term       |
-| Credit_History    | Credit history (0/1)      |
-| Property_Area     | Urban / Semiurban / Rural |
-| Loan_Status       | Target variable           |
-
----
-
-## 🛠️ Tech Stack
-
-* **Programming Language:** Python
-* **Libraries & Frameworks:**
-
-  * NumPy
-  * Pandas
-  * Matplotlib / Seaborn
-  * Scikit-learn
-* **Development Environment:** Jupyter Notebook / VS Code
-
----
-
-## 🔄 Project Workflow
-
-1. Data Collection
-2. Exploratory Data Analysis (EDA)
-3. Data Cleaning & Handling Missing Values
-4. Feature Encoding & Scaling
-5. Model Training
-6. Model Evaluation
-7. Prediction on New Data
-
----
-
-## 📊 Model Evaluation Metrics
-
-* Accuracy Score
-* Precision
-* Recall
-* F1-Score
-* Confusion Matrix
-
----
-
-## 🚀 How to Run the Project
-
-### 1️⃣ Clone the Repository
+Use Python 3.11 in an activated virtual environment at the repository root.
 
 ```bash
-git clone https://github.com/your-username/Loan_Prediction_ML_Model.git
-cd Loan_Prediction_ML_Model
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python study.py --check
+python -m streamlit run "loan_prediction (5).py"
 ```
 
-### 2️⃣ Install Required Libraries
+`--check` refits the models and compares all report tables within numerical tolerance. It also checks the published PNG's dimensions and readability. Run `python study.py` to regenerate [the report files](reports/).
 
-```bash
-pip install -r requirements.txt
-```
+Switch the dashboard from folds to history availability and compare Brier error with ranking performance. All controls use aggregate reports. The app accepts no applicant data.
 
-### 3️⃣ Run the Notebook / Script
+## Scope and history
 
-```bash
-jupyter notebook
-```
-
-or
-
-```bash
-python loan_prediction.py
-```
-
----
-
-## 📈 Results
-
-* Achieved high accuracy with ensemble models (Random Forest)
-* Credit history and income are the most influential features
-* Model generalizes well on unseen data
-
----
-
-## 🔮 Future Enhancements
-
-* Deploy as a **web application** using Flask/Django
-* Add real-time prediction interface
-* Hyperparameter tuning using GridSearchCV
-* Integrate explainability tools (SHAP / LIME)
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome.
-Feel free to fork the repository and submit a pull request.
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License**.
-
----
-
-## 👤 Author
-
-**Dhruv Agnihotri**
-Machine Learning Enthusiast | Data Science Learner
-
----
-
-If you want, I can also:
-
-* tailor this README for **college major project submission**
-* add **screenshots + architecture diagram**
-* create a **Flask web app README**
-* generate a **project report (PDF / DOC)**
+The current entrypoint replaces individual approval predictions with model diagnostics. The previous Streamlit code is archived in [legacy](legacy/). Original notebooks, submission files, the notebook export and historical model artifact remain for provenance. The modern [study](study.py) neither unpickles artifacts nor uses historical submission predictions as ground truth. Its supported dependencies are in `requirements.txt`.

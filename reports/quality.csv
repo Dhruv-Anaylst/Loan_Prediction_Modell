@@ -1,0 +1,11 @@
+field,file,rows,missing,missing_rate,median_observed
+ApplicantIncome,Labeled,614,0,0.00000000,3812.50000000
+ApplicantIncome,Unlabeled,367,0,0.00000000,3786.00000000
+CoapplicantIncome,Labeled,614,0,0.00000000,1188.50000000
+CoapplicantIncome,Unlabeled,367,0,0.00000000,1025.00000000
+LoanAmount,Labeled,614,22,0.03583062,128.00000000
+LoanAmount,Unlabeled,367,5,0.01362398,125.00000000
+Loan_Amount_Term,Labeled,614,14,0.02280130,360.00000000
+Loan_Amount_Term,Unlabeled,367,6,0.01634877,360.00000000
+Credit_History,Labeled,614,50,0.08143322,1.00000000
+Credit_History,Unlabeled,367,29,0.07901907,1.00000000
