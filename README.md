@@ -1,5 +1,7 @@
 # Loan status • How much does one field matter?
 
+[**One-page brief (PDF)**](PROJECT-BRIEF.pdf) · [Compare missing and recorded values](reports/slices.csv) · [Inspect the study](study.py)
+
 The data record historical Y/N labels. A model with four numeric inputs barely distinguishes them. Adding `Credit_History` and its missing-value indicator reduces held-out Brier error from **0.2177 to 0.1537**. Almost all of that improvement occurs where the field is populated.
 
 ![Brier errors across all records and the recorded and missing history groups](reports/study.png)
