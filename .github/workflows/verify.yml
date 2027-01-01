@@ -25,3 +25,7 @@ jobs:
       - run: python -m ruff check study.py reporting.py tests "loan_prediction (5).py"
       - run: python -m pytest -q
       - run: python study.py --check
+      - name: Verify the follow-up analysis and published chart
+        run: |
+          python -m unittest insights.test_review
+          python -m insights.review --check
